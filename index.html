@@ -250,6 +250,16 @@ footer b{color:var(--arena);font-family:Archivo;font-size:18px}
 }
 :focus-visible{outline:3px solid var(--acento);outline-offset:3px}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Comparador Antes / Diseño 3D (tarjeta de cocina) */
+.comparar img{position:absolute;inset:0;transition:opacity .28s cubic-bezier(.23,1,.32,1)}
+.comparar .vista-diseno{opacity:0}
+.comparar[data-vista="diseno"] .vista-diseno{opacity:1}
+.cambiar{position:absolute;left:12px;bottom:12px;display:flex;padding:3px;gap:2px;background:rgba(10,37,64,.86);border-radius:999px}
+.cambiar button{font:600 13px/1 Inter,system-ui,sans-serif;color:var(--arena);background:transparent;border:0;border-radius:999px;padding:9px 14px;min-height:36px;cursor:pointer;transition:background-color .2s,color .2s,transform .12s}
+.cambiar button[aria-pressed="true"]{background:#F2B544;color:var(--marino)}
+.cambiar button:active{transform:scale(.97)}
+.cambiar button:focus-visible{outline:2px solid #F2B544;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.comparar img,.cambiar button{transition:none}}
 </style>
 </head>
 <body>
@@ -418,18 +428,23 @@ footer b{color:var(--arena);font-family:Archivo;font-size:18px}
         </div>
       </article>
 
-      <!-- OBRA 2 · Cocina -->
+      <!-- OBRA 2 · Cocina (comparador Antes / Diseño 3D) -->
       <article class="obra aparece retraso-1" data-tipo="remodelacion">
-        <div class="marco">
-          <img src="img/obras/remodelacion-cocina-render-la-paz.jpg" alt="Render con medidas de una cocina remodelada en La Paz, BCS, con piso gris claro y cocina integral blanca" width="1200" height="578" loading="lazy">
-          <span class="estado">En obra</span><span class="pie">Render · Cocina</span>
+        <div class="marco comparar" data-vista="antes">
+          <img class="vista-antes" src="img/obras/cocina-perla-antes-880.jpg" alt="Cocina antes de la remodelación en La Paz, BCS: gabinetes de madera desgastados, azulejo rosa y un arco" width="880" height="660" loading="lazy">
+          <img class="vista-diseno" src="img/obras/cocina-perla-diseno-880.jpg" alt="Diseño 3D con medidas de la misma cocina: cocina integral blanca en C, cubierta de granito claro y piso gris" width="880" height="660" loading="lazy">
+          <span class="estado">En obra</span>
+          <div class="cambiar" role="group" aria-label="Ver la cocina antes o en diseño 3D">
+            <button type="button" aria-pressed="true" data-ver="antes">Antes</button>
+            <button type="button" aria-pressed="false" data-ver="diseno">Diseño 3D</button>
+          </div>
         </div>
         <div class="cuerpo">
           <p class="etiqueta">Diseño y remodelación</p>
-          <h3>Cocina con piso nuevo</h3>
-          <p class="meta">La Paz, BCS · 23 m²</p>
-          <p>Diseñamos el cambio y la clienta vio en render cómo va a quedar: retiro del piso anterior y piso de 50 × 50 gris claro.</p>
-          <a href="https://wa.me/526121573391?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web.%20Me%20interesa%20remodelar%20mi%20cocina.">¿Quieres renovar tu cocina? Escríbenos →</a>
+          <h3>Cocina en C con despensa</h3>
+          <p class="meta">La Paz, BCS · 2026</p>
+          <p>Medimos, la dibujamos en 3D con sus medidas y la clienta la vio terminada antes de demoler. Cocina integral de 5.60 m, despensa en L y cubierta de granito.</p>
+          <a href="https://wa.me/526121573391?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web.%20Me%20interesa%20remodelar%20mi%20cocina.">¿Quieres ver tu cocina en 3D antes de empezar? Escríbenos →</a>
         </div>
       </article>
 
@@ -583,6 +598,17 @@ document.getElementById('formulario').addEventListener('submit',e=>{
 });
 
 document.getElementById('anio').textContent=new Date().getFullYear();
+</script>
+<script>
+/* Comparador Antes / Diseño 3D */
+document.querySelectorAll('.comparar').forEach(function(m){
+  m.querySelectorAll('.cambiar button').forEach(function(b){
+    b.addEventListener('click',function(){
+      m.dataset.vista=b.dataset.ver;
+      m.querySelectorAll('.cambiar button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    });
+  });
+});
 </script>
 </body>
 </html>
